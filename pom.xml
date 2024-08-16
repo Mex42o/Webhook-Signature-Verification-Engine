@@ -16,4 +16,8 @@
     <version>0.1.0-SNAPSHOT</version>
     <name>Webhook Signature Verification Engine</name>
     <description>HMAC-SHA-256 verification for GitHub webhook deliveries</description>
+
+    <properties>
+        <java.version>21</java.version>
+    </properties>
 </project>
