@@ -7,3 +7,4 @@ A Java 21 and Spring Boot service that verifies GitHub webhook deliveries with H
 | Technology | Role |
 | --- | --- |
 | Java 21 | Application runtime and byte-oriented request handling |
+| Spring Boot 4.2 | Spring MVC endpoint, embedded Tomcat, and environment-based configuration |
