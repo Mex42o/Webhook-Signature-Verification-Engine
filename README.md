@@ -8,3 +8,4 @@ A Java 21 and Spring Boot service that verifies GitHub webhook deliveries with H
 | --- | --- |
 | Java 21 | Application runtime and byte-oriented request handling |
 | Spring Boot 4.2 | Spring MVC endpoint, embedded Tomcat, and environment-based configuration |
+| Java Cryptography API | `Mac` and `SecretKeySpec` compute HMAC-SHA-256. `MessageDigest.isEqual` compares digests. |
