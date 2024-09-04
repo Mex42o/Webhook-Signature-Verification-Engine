@@ -9,6 +9,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 public final class GitHubSignatureVerifier {
 
+    private static final String ALGORITHM = "HmacSHA256";
     private static final String PREFIX = "sha256=";
     private static final HexFormat HEX = HexFormat.of();
 
@@ -18,7 +19,7 @@ public final class GitHubSignatureVerifier {
         if (secret == null || secret.isEmpty()) {
             throw new IllegalArgumentException("Set WEBHOOK_GITHUB_SECRET to a non-blank webhook secret");
         }
-        key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+        key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), ALGORITHM);
     }
 
     public boolean verify(byte[] payload, String signatureHeader) {
@@ -36,7 +37,7 @@ public final class GitHubSignatureVerifier {
         }
 
         try {
-            Mac mac = Mac.getInstance("HmacSHA256");
+            Mac mac = Mac.getInstance(ALGORITHM);
             mac.init(key);
             return MessageDigest.isEqual(mac.doFinal(payload), suppliedDigest);
         } catch (GeneralSecurityException cryptoFailure) {
