@@ -11,6 +11,7 @@ public final class GitHubSignatureVerifier {
 
     private static final String ALGORITHM = "HmacSHA256";
     private static final String PREFIX = "sha256=";
+    private static final int HEX_DIGEST_LENGTH = 64;
     private static final HexFormat HEX = HexFormat.of();
 
     private final SecretKeySpec key;
@@ -24,7 +25,7 @@ public final class GitHubSignatureVerifier {
 
     public boolean verify(byte[] payload, String signatureHeader) {
         if (signatureHeader == null
-                || signatureHeader.length() != PREFIX.length() + 64
+                || signatureHeader.length() != PREFIX.length() + HEX_DIGEST_LENGTH
                 || !signatureHeader.startsWith(PREFIX)) {
             return false;
         }
