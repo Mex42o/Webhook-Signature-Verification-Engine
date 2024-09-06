@@ -17,7 +17,7 @@ public final class GitHubSignatureVerifier {
     private final SecretKeySpec key;
 
     public GitHubSignatureVerifier(String secret) {
-        if (secret == null || secret.isEmpty()) {
+        if (secret == null || secret.isBlank()) {
             throw new IllegalArgumentException("Set WEBHOOK_GITHUB_SECRET to a non-blank webhook secret");
         }
         key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), ALGORITHM);
