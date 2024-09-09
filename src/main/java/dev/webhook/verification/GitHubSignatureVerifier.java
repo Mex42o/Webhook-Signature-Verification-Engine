@@ -4,6 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import java.util.Objects;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
@@ -24,6 +25,7 @@ public final class GitHubSignatureVerifier {
     }
 
     public boolean verify(byte[] payload, String signatureHeader) {
+        Objects.requireNonNull(payload, "payload");
         if (signatureHeader == null
                 || signatureHeader.length() != PREFIX.length() + HEX_DIGEST_LENGTH
                 || !signatureHeader.startsWith(PREFIX)) {
