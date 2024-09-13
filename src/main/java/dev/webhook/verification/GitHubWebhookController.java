@@ -31,6 +31,9 @@ class GitHubWebhookController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
+        if (request.getContentLengthLong() > MAX_BODY_BYTES) {
+            return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).build();
+        }
         byte[] payload = request.getInputStream().readNBytes(MAX_BODY_BYTES + 1);
         if (payload.length > MAX_BODY_BYTES) {
             return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).build();
