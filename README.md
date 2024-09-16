@@ -22,3 +22,5 @@ Use JDK 21, Maven 3.6.3 or later, and curl for the examples. Run `mvn -v` to con
 POST /webhooks/github
 X-Hub-Signature-256: sha256=<64 hexadecimal characters>
 ```
+
+- Send exactly one signature header. Its `sha256=` prefix is case-sensitive. The hexadecimal digits can be uppercase or lowercase.
