@@ -15,3 +15,10 @@ A Java 21 and Spring Boot service that verifies GitHub webhook deliveries with H
 ## Quick start
 
 Use JDK 21, Maven 3.6.3 or later, and curl for the examples. Run `mvn -v` to confirm Maven is using Java 21. Run the commands from the directory that contains `pom.xml`.
+
+## HTTP API
+
+```http
+POST /webhooks/github
+X-Hub-Signature-256: sha256=<64 hexadecimal characters>
+```
