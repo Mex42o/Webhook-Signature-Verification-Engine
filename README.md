@@ -26,3 +26,7 @@ X-Hub-Signature-256: sha256=<64 hexadecimal characters>
 - Send exactly one signature header. Its `sha256=` prefix is case-sensitive. The hexadecimal digits can be uppercase or lowercase.
 - The service verifies the request body as bytes. JSON whitespace, UTF-8 characters, URL encoding, and trailing newlines all contribute to the digest. An empty body can pass when its signature matches.
 - The service accepts up to **1 MiB** (1,048,576 bytes) per body. It checks the declared length when available and limits the stream read to 1 MiB plus one byte, including for chunked requests. The extra byte lets the endpoint distinguish a body at the limit from one over it.
+
+| Status | Meaning |
+| --- | --- |
+| `204 No Content` | The supplied signature matches the body and configured secret. |
