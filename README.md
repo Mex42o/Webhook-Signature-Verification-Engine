@@ -30,3 +30,4 @@ X-Hub-Signature-256: sha256=<64 hexadecimal characters>
 | Status | Meaning |
 | --- | --- |
 | `204 No Content` | The supplied signature matches the body and configured secret. |
+| `401 Unauthorized` | The signature header is missing, repeated, malformed, or fails verification. |
