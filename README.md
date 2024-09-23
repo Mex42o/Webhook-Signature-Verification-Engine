@@ -31,3 +31,4 @@ X-Hub-Signature-256: sha256=<64 hexadecimal characters>
 | --- | --- |
 | `204 No Content` | The supplied signature matches the body and configured secret. |
 | `401 Unauthorized` | The signature header is missing, repeated, malformed, or fails verification. |
+| `413 Content Too Large` | A request with one signature header exceeds the body limit. The endpoint checks size before verifying the signature value. |
