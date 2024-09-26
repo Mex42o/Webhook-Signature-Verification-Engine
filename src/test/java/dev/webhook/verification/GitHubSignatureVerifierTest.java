@@ -1,0 +1,30 @@
+package dev.webhook.verification;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Locale;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
+
+class GitHubSignatureVerifierTest {
+
+    private static final String SECRET = "It's a Secret to Everybody";
+    private static final byte[] PAYLOAD = "Hello, World!".getBytes(UTF_8);
+    private static final String DIGEST = "757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17";
+    private static final String SIGNATURE = "sha256=" + DIGEST;
+
+    private final GitHubSignatureVerifier verifier = new GitHubSignatureVerifier(SECRET);
+
+    @Test
+    void verifiesGitHubsPublishedTestVector() {
+        assertTrue(verifier.verify(PAYLOAD, SIGNATURE));
+    }
+}
