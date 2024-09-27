@@ -27,4 +27,9 @@ class GitHubSignatureVerifierTest {
     void verifiesGitHubsPublishedTestVector() {
         assertTrue(verifier.verify(PAYLOAD, SIGNATURE));
     }
+
+    @Test
+    void acceptsUppercaseHexadecimalDigits() {
+        assertTrue(verifier.verify(PAYLOAD, "sha256=" + DIGEST.toUpperCase(Locale.ROOT)));
+    }
 }
