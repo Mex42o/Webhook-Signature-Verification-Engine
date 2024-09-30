@@ -32,4 +32,10 @@ class GitHubSignatureVerifierTest {
     void acceptsUppercaseHexadecimalDigits() {
         assertTrue(verifier.verify(PAYLOAD, "sha256=" + DIGEST.toUpperCase(Locale.ROOT)));
     }
+
+    @Test
+    void rejectsTheSameBodyWithTheWrongSecret() {
+        var otherVerifier = new GitHubSignatureVerifier("another-secret");
+        assertFalse(otherVerifier.verify(PAYLOAD, SIGNATURE));
+    }
 }
