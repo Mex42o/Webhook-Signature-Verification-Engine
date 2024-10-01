@@ -38,4 +38,9 @@ class GitHubSignatureVerifierTest {
         var otherVerifier = new GitHubSignatureVerifier("another-secret");
         assertFalse(otherVerifier.verify(PAYLOAD, SIGNATURE));
     }
+
+    @Test
+    void rejectsAnOtherwiseValidDigestWithOneDigitChanged() {
+        assertFalse(verifier.verify(PAYLOAD, SIGNATURE.substring(0, SIGNATURE.length() - 1) + "0"));
+    }
 }
