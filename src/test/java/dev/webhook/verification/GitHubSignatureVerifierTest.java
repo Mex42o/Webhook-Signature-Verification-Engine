@@ -43,4 +43,10 @@ class GitHubSignatureVerifierTest {
     void rejectsAnOtherwiseValidDigestWithOneDigitChanged() {
         assertFalse(verifier.verify(PAYLOAD, SIGNATURE.substring(0, SIGNATURE.length() - 1) + "0"));
     }
+
+    @Test
+    void verifiesAnEmptyBodyWhenItsSignatureMatches() {
+        String signature = "sha256=66a0c074deaa0f489ead6537e0d32f9a344b90bbeda705b6ed45ecd3b413fb40";
+        assertTrue(verifier.verify(new byte[0], signature));
+    }
 }
