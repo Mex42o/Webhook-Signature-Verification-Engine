@@ -49,4 +49,10 @@ class GitHubSignatureVerifierTest {
         String signature = "sha256=66a0c074deaa0f489ead6537e0d32f9a344b90bbeda705b6ed45ecd3b413fb40";
         assertTrue(verifier.verify(new byte[0], signature));
     }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    void rejectsMalformedSignatures(String signature) {
+        assertFalse(verifier.verify(PAYLOAD, signature));
+    }
 }
