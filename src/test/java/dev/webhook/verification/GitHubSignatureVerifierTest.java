@@ -52,7 +52,19 @@ class GitHubSignatureVerifierTest {
 
     @ParameterizedTest
     @NullAndEmptySource
+    @MethodSource("invalidSignatures")
     void rejectsMalformedSignatures(String signature) {
         assertFalse(verifier.verify(PAYLOAD, signature));
+    }
+
+    private static Stream<String> invalidSignatures() {
+        return Stream.of(
+                DIGEST,
+                "sha512=" + DIGEST,
+                "sha256=" + DIGEST.substring(1),
+                SIGNATURE + "0",
+                "sha256=z" + DIGEST.substring(1),
+                SIGNATURE + " ",
+                SIGNATURE + "," + SIGNATURE);
     }
 }
