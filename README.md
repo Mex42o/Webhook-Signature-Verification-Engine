@@ -16,6 +16,10 @@ A Java 21 and Spring Boot service that verifies GitHub webhook deliveries with H
 
 Use JDK 21, Maven 3.6.3 or later, and curl for the examples. Run `mvn -v` to confirm Maven is using Java 21. Run the commands from the directory that contains `pom.xml`.
 
+### 1. Start the service
+
+The commands bind the demo to loopback and use the public secret from GitHub's verification example. [GitHub verification test vector](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries#testing-the-webhook-payload-validation)
+
 ## HTTP API
 
 ```http
