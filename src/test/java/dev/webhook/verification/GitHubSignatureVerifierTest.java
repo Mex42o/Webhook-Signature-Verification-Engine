@@ -67,4 +67,11 @@ class GitHubSignatureVerifierTest {
                 SIGNATURE + " ",
                 SIGNATURE + "," + SIGNATURE);
     }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "\t\n"})
+    void refusesToInitializeWithAMissingOrBlankSecret(String secret) {
+        assertThrows(IllegalArgumentException.class, () -> new GitHubSignatureVerifier(secret));
+    }
 }
