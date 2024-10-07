@@ -20,6 +20,13 @@ Use JDK 21, Maven 3.6.3 or later, and curl for the examples. Run `mvn -v` to con
 
 The commands bind the demo to loopback and use the public secret from GitHub's verification example. [GitHub verification test vector](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries#testing-the-webhook-payload-validation)
 
+**PowerShell**
+
+```powershell
+$env:WEBHOOK_GITHUB_SECRET = "It's a Secret to Everybody"
+mvn spring-boot:run "-Dspring-boot.run.arguments=--server.address=127.0.0.1"
+```
+
 ## HTTP API
 
 ```http
