@@ -27,6 +27,13 @@ $env:WEBHOOK_GITHUB_SECRET = "It's a Secret to Everybody"
 mvn spring-boot:run "-Dspring-boot.run.arguments=--server.address=127.0.0.1"
 ```
 
+**Bash**
+
+```bash
+export WEBHOOK_GITHUB_SECRET="It's a Secret to Everybody"
+mvn spring-boot:run -Dspring-boot.run.arguments=--server.address=127.0.0.1
+```
+
 ## HTTP API
 
 ```http
