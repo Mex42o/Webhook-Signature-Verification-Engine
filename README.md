@@ -34,6 +34,10 @@ export WEBHOOK_GITHUB_SECRET="It's a Secret to Everybody"
 mvn spring-boot:run -Dspring-boot.run.arguments=--server.address=127.0.0.1
 ```
 
+### 2. Send the signed example
+
+In a second terminal, submit exactly `Hello, World!` with no trailing newline. Expect HTTP `204` with an empty response body.
+
 ## HTTP API
 
 ```http
