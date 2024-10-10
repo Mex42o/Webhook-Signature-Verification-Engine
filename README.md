@@ -38,6 +38,13 @@ mvn spring-boot:run -Dspring-boot.run.arguments=--server.address=127.0.0.1
 
 In a second terminal, submit exactly `Hello, World!` with no trailing newline. Expect HTTP `204` with an empty response body.
 
+**PowerShell**
+
+```powershell
+$sig = 'sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17'
+curl.exe -i http://127.0.0.1:8080/webhooks/github --header "X-Hub-Signature-256: $sig" --header "Content-Type: text/plain" --data-binary 'Hello, World!'
+```
+
 ## HTTP API
 
 ```http
