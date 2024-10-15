@@ -55,6 +55,8 @@ curl -i http://127.0.0.1:8080/webhooks/github \
   --data-binary 'Hello, World!'
 ```
 
+Change the body in the same command to `Hello, World?` while keeping `$sig`. The endpoint returns `401` because a one-byte change invalidates the signature. Removing the signature header also returns `401`.
+
 ## HTTP API
 
 ```http
