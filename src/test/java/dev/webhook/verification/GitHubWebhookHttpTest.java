@@ -1,0 +1,72 @@
+package dev.webhook.verification;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpRequest.BodyPublishers;
+import java.net.http.HttpResponse.BodyHandlers;
+import java.security.GeneralSecurityException;
+import java.time.Duration;
+import java.util.HexFormat;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.SpringApplication;
+import org.springframework.context.ConfigurableApplicationContext;
+
+class GitHubWebhookHttpTest {
+
+    private static final String SECRET = "It's a Secret to Everybody";
+    private static final String HEADER = "X-Hub-Signature-256";
+    private static final String SIGNATURE = "sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17";
+    private static final String SAMPLE_BODY = "Hello, World!";
+    private static final int BODY_LIMIT = 1_048_576;
+
+    private static ConfigurableApplicationContext application;
+    private static HttpClient client;
+    private static URI endpoint;
+
+    @BeforeAll
+    static void startApplication() {
+        application = SpringApplication.run(WebhookVerificationApplication.class,
+                "--server.address=127.0.0.1", "--server.port=0", "--webhook.github.secret=" + SECRET);
+        String port = application.getEnvironment().getRequiredProperty("local.server.port");
+        endpoint = URI.create("http://127.0.0.1:" + port + "/webhooks/github");
+        client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(5)).build();
+    }
+
+    @AfterAll
+    static void stopApplication() {
+        if (client != null) {
+            client.close();
+        }
+        if (application != null) {
+            application.close();
+        }
+    }
+
+    @Test
+    void acceptsThePublishedExample() throws Exception {
+        assertResponse(post(BodyPublishers.ofString(SAMPLE_BODY)).header(HEADER, SIGNATURE), 204);
+    }
+
+    private static HttpRequest.Builder post(HttpRequest.BodyPublisher body) {
+        return HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(10)).POST(body);
+    }
+
+    private static void assertResponse(HttpRequest.Builder request, int expectedStatus)
+            throws IOException, InterruptedException {
+        var response = client.send(request.build(), BodyHandlers.ofByteArray());
+        assertEquals(expectedStatus, response.statusCode());
+        assertEquals(0, response.body().length);
+    }
+}
