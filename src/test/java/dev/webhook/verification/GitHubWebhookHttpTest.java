@@ -60,8 +60,9 @@ class GitHubWebhookHttpTest {
     }
 
     @Test
-    void rejectsAChangedBody() throws Exception {
+    void rejectsAChangedBodyAndAMissingSignature() throws Exception {
         assertResponse(post(BodyPublishers.ofString(SAMPLE_BODY + "\n")).header(HEADER, SIGNATURE), 401);
+        assertResponse(post(BodyPublishers.ofString(SAMPLE_BODY)), 401);
     }
 
     private static HttpRequest.Builder post(HttpRequest.BodyPublisher body) {
