@@ -65,6 +65,12 @@ class GitHubWebhookHttpTest {
         assertResponse(post(BodyPublishers.ofString(SAMPLE_BODY)), 401);
     }
 
+    @Test
+    void rejectsDuplicateHeaders() throws Exception {
+        assertResponse(post(BodyPublishers.ofString(SAMPLE_BODY))
+                .header(HEADER, SIGNATURE).header(HEADER, SIGNATURE), 401);
+    }
+
     private static HttpRequest.Builder post(HttpRequest.BodyPublisher body) {
         return HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(10)).POST(body);
     }
