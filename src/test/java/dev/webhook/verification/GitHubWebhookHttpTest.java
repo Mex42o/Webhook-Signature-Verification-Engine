@@ -66,9 +66,10 @@ class GitHubWebhookHttpTest {
     }
 
     @Test
-    void rejectsDuplicateHeaders() throws Exception {
+    void rejectsDuplicateAndMalformedHeaders() throws Exception {
         assertResponse(post(BodyPublishers.ofString(SAMPLE_BODY))
                 .header(HEADER, SIGNATURE).header(HEADER, SIGNATURE), 401);
+        assertResponse(post(BodyPublishers.ofString(SAMPLE_BODY)).header(HEADER, "sha256=invalid"), 401);
     }
 
     private static HttpRequest.Builder post(HttpRequest.BodyPublisher body) {
