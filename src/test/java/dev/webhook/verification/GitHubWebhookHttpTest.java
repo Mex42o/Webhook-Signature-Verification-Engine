@@ -72,6 +72,17 @@ class GitHubWebhookHttpTest {
         assertResponse(post(BodyPublishers.ofString(SAMPLE_BODY)).header(HEADER, "sha256=invalid"), 401);
     }
 
+    @Test
+    void preservesUnicodeAndWhitespaceInJson() throws Exception {
+        String payload = "{\"message\": \"café ☕\"}\n";
+        String signature = "sha256=629aa2458d84562866bf04c4873f304525976debe3e702905e53f6657ad962b2";
+
+        assertResponse(post(BodyPublishers.ofString(payload))
+                .header("Content-Type", "application/json").header(HEADER, signature), 204);
+        assertResponse(post(BodyPublishers.ofString(payload.stripTrailing()))
+                .header("Content-Type", "application/json").header(HEADER, signature), 401);
+    }
+
     private static HttpRequest.Builder post(HttpRequest.BodyPublisher body) {
         return HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(10)).POST(body);
     }
