@@ -83,6 +83,15 @@ class GitHubWebhookHttpTest {
                 .header("Content-Type", "application/json").header(HEADER, signature), 401);
     }
 
+    @Test
+    void verifiesTheOriginalFormEncoding() throws Exception {
+        String payload = "payload=%7B%22message%22%3A%22hello+world%22%7D";
+        String signature = "sha256=ab663fe632b806e626b9aba2a9843fa6351e4c19375e05cea1f06a1e64c2167a";
+
+        assertResponse(post(BodyPublishers.ofString(payload))
+                .header("Content-Type", "application/x-www-form-urlencoded").header(HEADER, signature), 204);
+    }
+
     private static HttpRequest.Builder post(HttpRequest.BodyPublisher body) {
         return HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(10)).POST(body);
     }
