@@ -92,6 +92,12 @@ class GitHubWebhookHttpTest {
                 .header("Content-Type", "application/x-www-form-urlencoded").header(HEADER, signature), 204);
     }
 
+    @Test
+    void acceptsAnExactlyOneMebibyteBody() throws Exception {
+        byte[] payload = new byte[BODY_LIMIT];
+        assertResponse(post(BodyPublishers.ofByteArray(payload)).header(HEADER, sign(payload)), 204);
+    }
+
     private static HttpRequest.Builder post(HttpRequest.BodyPublisher body) {
         return HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(10)).POST(body);
     }
@@ -101,5 +107,11 @@ class GitHubWebhookHttpTest {
         var response = client.send(request.build(), BodyHandlers.ofByteArray());
         assertEquals(expectedStatus, response.statusCode());
         assertEquals(0, response.body().length);
+    }
+
+    private static String sign(byte[] payload) throws GeneralSecurityException {
+        Mac mac = Mac.getInstance("HmacSHA256");
+        mac.init(new SecretKeySpec(SECRET.getBytes(UTF_8), "HmacSHA256"));
+        return "sha256=" + HexFormat.of().formatHex(mac.doFinal(payload));
     }
 }
