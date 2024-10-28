@@ -98,6 +98,14 @@ class GitHubWebhookHttpTest {
         assertResponse(post(BodyPublishers.ofByteArray(payload)).header(HEADER, sign(payload)), 204);
     }
 
+    @Test
+    void rejectsOversizedBodiesWithOrWithoutContentLength() throws Exception {
+        byte[] payload = new byte[BODY_LIMIT + 1];
+        assertResponse(post(BodyPublishers.ofByteArray(payload)).header(HEADER, SIGNATURE), 413);
+        assertResponse(post(BodyPublishers.ofInputStream(() -> new ByteArrayInputStream(payload)))
+                .header(HEADER, SIGNATURE), 413);
+    }
+
     private static HttpRequest.Builder post(HttpRequest.BodyPublisher body) {
         return HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(10)).POST(body);
     }
