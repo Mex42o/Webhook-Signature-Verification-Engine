@@ -75,3 +75,9 @@ X-Hub-Signature-256: sha256=<64 hexadecimal characters>
 | `413 Content Too Large` | A request with one signature header exceeds the body limit. The endpoint checks size before verifying the signature value. |
 
 Each of these responses has an empty body.
+
+## Tests
+
+```bash
+mvn test
+```
