@@ -81,3 +81,5 @@ Each of these responses has an empty body.
 ```bash
 mvn test
 ```
+
+The suite runs without a GitHub account or a configured environment secret.
