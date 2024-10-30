@@ -82,4 +82,4 @@ Each of these responses has an empty body.
 mvn test
 ```
 
-The suite runs without a GitHub account or a configured environment secret.
+The suite runs without a GitHub account or a configured environment secret. The HTTP tests use an ephemeral port on loopback and supply the public fixture secret to the application.
