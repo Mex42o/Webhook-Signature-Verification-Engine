@@ -83,3 +83,7 @@ mvn test
 ```
 
 The suite runs without a GitHub account or a configured environment secret. The HTTP tests use an ephemeral port on loopback and supply the public fixture secret to the application.
+
+| Test suite | Coverage |
+| --- | --- |
+| [GitHubSignatureVerifierTest](src/test/java/dev/webhook/verification/GitHubSignatureVerifierTest.java) | GitHub's published test vector, uppercase hex, incorrect secrets, altered digests, an empty payload, malformed signatures, and invalid secret configuration. |
