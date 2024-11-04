@@ -88,3 +88,5 @@ The suite runs without a GitHub account or a configured environment secret. The 
 | --- | --- |
 | [GitHubSignatureVerifierTest](src/test/java/dev/webhook/verification/GitHubSignatureVerifierTest.java) | GitHub's published test vector, uppercase hex, incorrect secrets, altered digests, an empty payload, malformed signatures, and invalid secret configuration. |
 | [GitHubWebhookHttpTest](src/test/java/dev/webhook/verification/GitHubWebhookHttpTest.java) | Successful delivery, changed body bytes, missing and duplicate headers, malformed signatures, UTF-8 JSON and form data, and the body-size boundary with fixed-length and chunked requests. |
+
+Maven writes XML and text reports to `target/surefire-reports/`.
