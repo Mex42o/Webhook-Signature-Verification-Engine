@@ -76,6 +76,20 @@ X-Hub-Signature-256: sha256=<64 hexadecimal characters>
 
 Each of these responses has an empty body.
 
+## Design
+
+### Components and data flow
+
+```mermaid
+flowchart TD
+    GitHub["GitHub webhook sender"]
+    Controller["Spring MVC controller"]
+    Verifier["GitHubSignatureVerifier"]
+
+    GitHub -->|"Signed POST"| Controller
+    Controller -->|"Body bytes and signature"| Verifier
+```
+
 ## Tests
 
 ```bash
