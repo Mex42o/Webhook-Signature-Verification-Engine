@@ -85,9 +85,11 @@ flowchart TD
     GitHub["GitHub webhook sender"]
     Controller["Spring MVC controller"]
     Verifier["GitHubSignatureVerifier"]
+    Config["WEBHOOK_GITHUB_SECRET"]
 
     GitHub -->|"Signed POST"| Controller
     Controller -->|"Body bytes and signature"| Verifier
+    Config -->|"Shared secret"| Verifier
 ```
 
 ## Tests
