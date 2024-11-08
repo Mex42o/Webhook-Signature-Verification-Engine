@@ -94,6 +94,8 @@ flowchart TD
     Verifier -->|"HMAC and digest comparison"| Crypto
 ```
 
+The [controller](src/main/java/dev/webhook/verification/GitHubWebhookController.java) handles HTTP and reads from the servlet input stream. The [verifier](src/main/java/dev/webhook/verification/GitHubSignatureVerifier.java) uses only JDK APIs, so callers can pass it a `byte[]` and a header value independently of Spring. Spring binds one secret at startup in [the application class](src/main/java/dev/webhook/verification/WebhookVerificationApplication.java).
+
 ## Tests
 
 ```bash
