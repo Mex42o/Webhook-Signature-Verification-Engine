@@ -96,6 +96,10 @@ flowchart TD
 
 The [controller](src/main/java/dev/webhook/verification/GitHubWebhookController.java) handles HTTP and reads from the servlet input stream. The [verifier](src/main/java/dev/webhook/verification/GitHubSignatureVerifier.java) uses only JDK APIs, so callers can pass it a `byte[]` and a header value independently of Spring. Spring binds one secret at startup in [the application class](src/main/java/dev/webhook/verification/WebhookVerificationApplication.java).
 
+### Signature calculation
+
+GitHub computes the HMAC using the shared secret and the body it sends. The receiver uses its copy of the secret to verify the bytes it received. [GitHub webhook signature format](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries#validating-webhook-deliveries)
+
 ## Tests
 
 ```bash
