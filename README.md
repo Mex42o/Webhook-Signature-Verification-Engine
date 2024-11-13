@@ -100,6 +100,11 @@ The [controller](src/main/java/dev/webhook/verification/GitHubWebhookController.
 
 GitHub computes the HMAC using the shared secret and the body it sends. The receiver uses its copy of the secret to verify the bytes it received. [GitHub webhook signature format](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries#validating-webhook-deliveries)
 
+```text
+expectedDigest = HMAC-SHA-256(UTF-8 bytes of shared secret, original request body bytes)
+suppliedDigest = hex-decode(the 64 characters after sha256=)
+```
+
 ## Tests
 
 ```bash
