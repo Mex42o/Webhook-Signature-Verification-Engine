@@ -105,6 +105,8 @@ expectedDigest = HMAC-SHA-256(UTF-8 bytes of shared secret, original request bod
 suppliedDigest = hex-decode(the 64 characters after sha256=)
 ```
 
+1. Validate the signature format and decode its hexadecimal digest to 32 bytes with `HexFormat`.
+
 ## Tests
 
 ```bash
