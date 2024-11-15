@@ -106,6 +106,7 @@ suppliedDigest = hex-decode(the 64 characters after sha256=)
 ```
 
 1. Validate the signature format and decode its hexadecimal digest to 32 bytes with `HexFormat`.
+2. Initialize `Mac` with `HmacSHA256` and a `SecretKeySpec`, then pass the unmodified byte array to `Mac.doFinal`. Each call creates its own `Mac` so concurrent requests use independent cryptographic state.
 
 ## Tests
 
