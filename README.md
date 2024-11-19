@@ -115,6 +115,8 @@ suppliedDigest = hex-decode(the 64 characters after sha256=)
 flowchart TD
     Request(["POST /webhooks/github"]) --> Header{"Exactly one signature header?"}
     Header -->|No| Missing(["401 Unauthorized"])
+    Header -->|Yes| Size{"Declared or observed body over 1 MiB?"}
+    Size -->|Yes| Oversized(["413 Content Too Large"])
 ```
 
 ## Tests
