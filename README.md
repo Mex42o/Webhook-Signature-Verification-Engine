@@ -109,6 +109,14 @@ suppliedDigest = hex-decode(the 64 characters after sha256=)
 2. Initialize `Mac` with `HmacSHA256` and a `SecretKeySpec`, then pass the unmodified byte array to `Mac.doFinal`. Each call creates its own `Mac` so concurrent requests use independent cryptographic state.
 3. Compare the expected and supplied digests with `MessageDigest.isEqual`. Both digests are 32 bytes, and the comparison examines all bytes of the expected digest. [Java 21 Mac API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/Mac.html), [Java 21 MessageDigest API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/MessageDigest.html#isEqual(byte%5B%5D,byte%5B%5D))
 
+### Request decisions
+
+```mermaid
+flowchart TD
+    Request(["POST /webhooks/github"]) --> Header{"Exactly one signature header?"}
+    Header -->|No| Missing(["401 Unauthorized"])
+```
+
 ## Tests
 
 ```bash
