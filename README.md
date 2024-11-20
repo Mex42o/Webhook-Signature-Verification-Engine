@@ -117,6 +117,9 @@ flowchart TD
     Header -->|No| Missing(["401 Unauthorized"])
     Header -->|Yes| Size{"Declared or observed body over 1 MiB?"}
     Size -->|Yes| Oversized(["413 Content Too Large"])
+    Size -->|No| Match{"Valid format and matching digest?"}
+    Match -->|No| Invalid(["401 Unauthorized"])
+    Match -->|Yes| Accepted(["204 No Content"])
 ```
 
 ## Tests
