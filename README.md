@@ -122,6 +122,12 @@ flowchart TD
     Match -->|Yes| Accepted(["204 No Content"])
 ```
 
+## Configuration
+
+| Environment variable | Default | Purpose |
+| --- | --- | --- |
+| `WEBHOOK_GITHUB_SECRET` | Required | The shared secret configured in GitHub. The application refuses to start if it is absent or blank. |
+
 ## Tests
 
 ```bash
