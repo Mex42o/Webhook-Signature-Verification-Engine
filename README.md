@@ -127,6 +127,7 @@ flowchart TD
 | Environment variable | Default | Purpose |
 | --- | --- | --- |
 | `WEBHOOK_GITHUB_SECRET` | Required | The shared secret configured in GitHub. The application refuses to start if it is absent or blank. |
+| `SERVER_PORT` | `8080` | Port used by the embedded HTTP server. |
 
 ## Tests
 
