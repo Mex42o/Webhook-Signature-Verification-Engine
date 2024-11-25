@@ -128,6 +128,7 @@ flowchart TD
 | --- | --- | --- |
 | `WEBHOOK_GITHUB_SECRET` | Required | The shared secret configured in GitHub. The application refuses to start if it is absent or blank. |
 | `SERVER_PORT` | `8080` | Port used by the embedded HTTP server. |
+| `SERVER_ADDRESS` | Container default | Listener address. The quick start passes `127.0.0.1` explicitly. |
 
 ## Tests
 
