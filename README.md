@@ -130,6 +130,13 @@ flowchart TD
 | `SERVER_PORT` | `8080` | Port used by the embedded HTTP server. |
 | `SERVER_ADDRESS` | Container default | Listener address. The quick start passes `127.0.0.1` explicitly. |
 
+Build and run the executable JAR with the secret set in the launching environment.
+
+```bash
+mvn clean verify
+java -jar target/webhook-signature-verification-engine-0.1.0-SNAPSHOT.jar --server.address=127.0.0.1
+```
+
 ## Tests
 
 ```bash
