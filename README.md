@@ -151,3 +151,7 @@ The suite runs without a GitHub account or a configured environment secret. The 
 | [GitHubWebhookHttpTest](src/test/java/dev/webhook/verification/GitHubWebhookHttpTest.java) | Successful delivery, changed body bytes, missing and duplicate headers, malformed signatures, UTF-8 JSON and form data, and the body-size boundary with fixed-length and chunked requests. |
 
 Maven writes XML and text reports to `target/surefire-reports/`.
+
+## Connect GitHub
+
+1. Run the service behind a publicly reachable HTTPS endpoint. Supply a high-entropy secret through `WEBHOOK_GITHUB_SECRET` and preserve the request body and signature header through the proxy.
