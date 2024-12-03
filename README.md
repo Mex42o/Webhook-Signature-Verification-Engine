@@ -156,3 +156,4 @@ Maven writes XML and text reports to `target/surefire-reports/`.
 
 1. Run the service behind a publicly reachable HTTPS endpoint. Supply a high-entropy secret through `WEBHOOK_GITHUB_SECRET` and preserve the request body and signature header through the proxy.
 2. In the GitHub repository, open **Settings → Webhooks → Add webhook**. Set the payload URL to `https://your-host.example/webhooks/github`, select `application/json`, and enter the same value in **Secret**.
+3. Select the events you need. Open the webhook's **Recent Deliveries** tab and check that GitHub's ping received HTTP `204`. [Creating webhooks](https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks), [Viewing webhook deliveries](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries)
