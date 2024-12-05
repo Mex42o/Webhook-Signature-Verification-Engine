@@ -160,4 +160,4 @@ Maven writes XML and text reports to `target/surefire-reports/`.
 
 ### Verification scope
 
-The HMAC covers the body. A valid signature can be replayed, and HTTP headers such as `X-GitHub-Delivery` and `X-GitHub-Event` sit outside the signed data.
+The HMAC covers the body. A valid signature can be replayed, and HTTP headers such as `X-GitHub-Delivery` and `X-GitHub-Event` sit outside the signed data. The example service verifies requests and returns a status. An application that adds event processing should make side effects idempotent and account for GitHub redeliveries, which reuse the delivery ID. [GitHub webhook best practices](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)
