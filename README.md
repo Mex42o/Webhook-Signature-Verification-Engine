@@ -167,3 +167,4 @@ The HMAC covers the body. A valid signature can be replayed, and HTTP headers su
 | Symptom | Check |
 | --- | --- |
 | Startup fails with a secret error | Set `WEBHOOK_GITHUB_SECRET` in the terminal or runtime that starts Java. |
+| A GitHub delivery returns `401` | Confirm the secrets match exactly and the request has one `X-Hub-Signature-256` header. Check for body transformations at proxies or middleware. |
