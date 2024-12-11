@@ -169,3 +169,4 @@ The HMAC covers the body. A valid signature can be replayed, and HTTP headers su
 | Startup fails with a secret error | Set `WEBHOOK_GITHUB_SECRET` in the terminal or runtime that starts Java. |
 | A GitHub delivery returns `401` | Confirm the secrets match exactly and the request has one `X-Hub-Signature-256` header. Check for body transformations at proxies or middleware. |
 | The local example returns `401` | Use the public test secret and the exact sample bytes. For files, `--data-binary @filename` preserves trailing newlines and other bytes. |
+| A delivery returns `413` | Check the body's size against the application's 1 MiB limit and any limits applied by the proxy. |
