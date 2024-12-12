@@ -2,6 +2,8 @@
 
 A Java 21 and Spring Boot service that verifies GitHub webhook deliveries with HMAC-SHA-256. Send an HTTP request to `POST /webhooks/github` with GitHub's signature header and the original payload. The service independently computes the expected signature and returns `204 No Content` when the digests match.
 
+[Quick start](#quick-start) · [HTTP API](#http-api) · [Design](#design) · [Tests](#tests) · [Connect GitHub](#connect-github)
+
 ## Technology stack
 
 | Technology | Role |
